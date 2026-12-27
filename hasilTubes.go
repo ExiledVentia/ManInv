@@ -43,6 +43,9 @@ func seqSearchKode(T tabProduk, n int, X string) int {
 	return found
 }
 
+// fungsi CRUD bawah sini semua
+
+
 func tambah(T *tabProduk, n *int) {
 	var d produk
 	if *n >= nmax {
@@ -73,6 +76,59 @@ func tambah(T *tabProduk, n *int) {
 				fmt.Println("Produk berhasil ditambahkan")
 			}
 		}
+	}
+}
+
+// variable new* buat nyimpen data input
+// setelah diinput baru di ubah data asli
+func ubah(T *tabProduk, n int) {
+	var kode, newNama, newMerek, newKategori string
+	var idx, newHarga, newStok int
+	fmt.Print("Kode produk yang diubah : ")
+	fmt.Scan(&kode)
+	idx = seqSearchKode(*T, n, kode)
+	if idx == -1 {
+		fmt.Println("Produk dengan kode", kode, "tidak ditemukan")
+	} else {
+		fmt.Print("Nama baru     : ")
+		fmt.Scan(&newNama)
+		fmt.Print("Merek baru    : ")
+		fmt.Scan(&newMerek)
+		fmt.Print("Kategori baru : ")
+		fmt.Scan(&newKategori)
+		fmt.Print("Harga baru    : ")
+		fmt.Scan(&newHarga)
+		fmt.Print("Stok baru     : ")
+		fmt.Scan(&newStok)
+		if newHarga < 0 || newStok < 0 {
+			fmt.Println("Harga dan stok tidak boleh negatif")
+		} else {
+			T[idx].nama = newNama
+			T[idx].merek = newMerek
+			T[idx].kategori = newKategori
+			T[idx].harga = newHarga
+			T[idx].stok = newStok
+			fmt.Println("Produk berhasil diubah")
+		}
+	}
+}
+
+func hapus(T *tabProduk, n *int) {
+	var kode string
+	var idx, i int
+	fmt.Print("Kode produk yang dihapus : ")
+	fmt.Scan(&kode)
+	idx = seqSearchKode(*T, *n, kode)
+	if idx == -1 {
+		fmt.Println("Produk dengan kode", kode, "tidak ditemukan")
+	} else {
+		i = idx
+		for i < *n-1 {
+			T[i] = T[i+1]
+			i = i + 1
+		}
+		*n = *n - 1
+		fmt.Println("Produk berhasil dihapus")
 	}
 }
 
